@@ -31,7 +31,7 @@ export default function StudyMaterialsList({userId,courseId}){
                     Add Study Material
                 </Link>
             </div>
-            {state?.materialSaved && <p role="status" className="mt-3">Notes saved.</p>}
+            {state?.materialSaved && <p role="status" className="mt-3">Study material saved.</p>}
             {error && <p role="alert" className="mt-4">{error}</p>}
             {!error && materials === null && <p role="status" className="mt-4">Loading materials...</p>}
             {!error && materials?.length === 0 && <p className="mt-4">No study materials yet.</p>}
@@ -41,6 +41,9 @@ export default function StudyMaterialsList({userId,courseId}){
                         <li key={material.id}>
                             <details className="rounded-lg border p-4">
                                 <summary className="cursor-pointer font-semibold">{material.title}</summary>
+                                {material.sourceType ==='pdf' && material.fileName && (
+                                    <p className="mt-2 break-words text-sm opacity-80">PDF . {material.fileName}</p>
+                                )}
                                 <p className="mt-3 whitespace-pre-wrap break-words">{material.text}</p>
                             </details>
                         </li>
