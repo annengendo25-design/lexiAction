@@ -1,24 +1,72 @@
 import Courses from "./Courses.jsx";
 import { useState } from "react";
+import { BrowserRouter, NavLink, Navigate, Route, Routes } from 'react-router'
+import { BookOpen, LayoutDashboard, MessageSquare } from 'lucide-react'
+
+const navigation=[
+  {to:'/',label:'Dashboard',Icon:LayoutDashboard},
+  {to:'/courses',label:'My Courses',Icon:BookOpen},
+  {to:'/ask-my-notes',label:'Ask My Notes',Icon:MessageSquare},
+]
 function App({userId}){
   const [isDark,setIsDark]=useState(false)
   return(
-    <main
-    className={`grid min-h-screen place-items-center p-6 ${isDark ? 'bg-[#0A0F14] text-white' : 'bg-cyan-50 text-[#062B33]'}`}>
-      <section className="w-full max-w-md">
-        <h1 className="text-4xl font-bold tracking-tight">LexiAction</h1>
-        <p className="mt-3 text-lg">Turn your lecture notes into your next steps.</p>
-        <button
-        type="button"
-        onClick={()=>setIsDark(!isDark)}
-        className={`mt-6 rounded-lg px-4 py-2 font-semibold ${
-        isDark ? 'bg-[#22E5FF] text-[#0A0F14]'
-        :'bg-[#19D3EA] text-[#062B33]'}`}>
-          Switch to {isDark ? 'light' :'dark'} mode
-        </button>
-        <Courses key={userId} userId={userId}/>
-      </section>
-    </main>
+    <BrowserRouter>
+    <div className={`grid min-h-screen content-start md:grid-cols-[15rem_minmax(0,1fr)] ${
+          isDark ? 'bg-[#0A0F14] text-white' : 'bg-cyan-50 text-[#062B33]'}`}>
+          <aside className={`border-b p-4 md:border-b-0 md:border-r ${
+            isDark ? 'border-slate-700 bg-[#141C23]' : 'border-cyan-200 bg-white'}`}>
+            <p className="text-xl font-bold">LexiAction</p>
+            <nav aria-label="Main navigation" className="mt-4 flex flex-wrap gap-2 md:flex-col">
+              {navigation.map(({to,label,Icon})=>(
+                <NavLink
+                key={to}
+                to={to}
+                end={to === '/'}
+                className={({isActive})=>
+                `flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
+                    isActive
+                      ? 'bg-[#22E5FF] text-[#0A0F14]'
+                      : 'hover:bg-[#22E5FF]/15'}`}>
+                        <Icon aria-hidden="true" className="size-4 shrink-0"/>
+                        {label}
+                      </NavLink> 
+               ))}
+                </nav>
+                <button type="button"
+                onClick={()=>setIsDark((current)=>!current)}
+                className="mt-4 rounded-lg border px-3 py-2 text-sm">
+                  Switch to {isDark ? 'light' : 'dark'}mode
+                  </button> 
+                  </aside>
+                    <main className="min-w-0 p-4 sm:p-8">
+                      <Routes>
+                        <Route
+                        path="/"
+                        element={
+                          <>
+                          <h1 className="text-3xl font-bold">Dashboard</h1>
+                          <p className="mt-2">Your study task and deadlines will appear here.</p>
+                          </>
+                        }
+                        />
+                        <Route
+                        path="/courses"
+                        element={<Courses key={userId} userId={userId}/>}></Route>
+                        <Route path="/ask-my-notes"
+                        element={
+                          <>
+                          <h1 className="text-3xl font-bold">Ask My Notes</h1>
+                          <p className="mt-2">Ask questions about your saved course materials.</p>
+                          </>
+                        }></Route>
+                        <Route path="*"
+                        element={<Navigate to="/" replace ></Navigate>}>
+                          </Route>
+                          </Routes>
+                          </main>
+                           </div>
+                           </BrowserRouter>
   )
 }
 export default App
