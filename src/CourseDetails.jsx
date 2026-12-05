@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { doc, onSnapshot } from 'firebase/firestore'
 import { Link, useParams } from 'react-router'
 import { db } from "./firebase";
+import StudyMaterialsList from "./StudyMaterialsList.jsx";
 export default function CourseDetails({userId}){
     const {courseId}=useParams()
     return( <CourseDetailsContent key={`${userId}/${courseId}`} userId={userId} courseId={courseId} />)}
@@ -38,10 +39,7 @@ export default function CourseDetails({userId}){
                     <h1 className="mt-4 text-3xl font-bold">{course.name}</h1>
                     {course.code && <p className="mt-2">{course.code}</p>}
                     {course.lecturer && <p className="mt-1">Lecturer:{course.lecturer}</p>}
-                    <div className="mt-8">
-                        <h2 className="text-xl font-semibold">Study Materials</h2>
-                        <p className="mt-2">No study materials have been added to this course yet.</p>
-                        </div>
+                    <StudyMaterialsList userId={userId} courseId={courseId}/>
                         </>
                 )}
             </section>

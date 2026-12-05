@@ -1,5 +1,6 @@
 import Courses from "./Courses.jsx";
 import CourseDetails from "./CourseDetails.jsx";
+import StudyMaterial from "./StudyMaterial.jsx";
 import { useState } from "react";
 import { BrowserRouter, NavLink, Navigate, Route, Routes } from 'react-router'
 import { BookOpen, LayoutDashboard, MessageSquare, Moon, Sun } from 'lucide-react'
@@ -63,6 +64,9 @@ function App({userId}){
                         <Route
                         path="/courses/:courseId"
                         element={<CourseDetails userId={userId}/>}></Route>
+                        <Route 
+                        path="/courses/:courseId/materials/new"
+                        element={<StudyMaterial userId={userId}/>}></Route>
                         <Route path="/ask-my-notes"
                         element={
                           <>
