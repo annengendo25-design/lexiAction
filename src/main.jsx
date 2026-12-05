@@ -7,7 +7,7 @@ import AuthGate from './AuthGate.jsx'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <AuthGate>
-    <App />
+    {(user)=> <App userId={user.uid} />}
     </AuthGate>
   </StrictMode>,
 )

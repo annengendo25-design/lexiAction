@@ -1,6 +1,6 @@
+import { getFirestore } from 'firebase/firestore'
 import { initializeApp } from 'firebase/app'
 import { getAuth } from 'firebase/auth'
-
 const firebaseConfig = {
   apiKey: "AIzaSyDbMoZmKTTb1qLqwjt_jLZM0MH8Q8SoL9g",
   authDomain: 'lexiaction-web.firebaseapp.com',
@@ -12,3 +12,4 @@ const firebaseConfig = {
 
 const firebaseApp = initializeApp(firebaseConfig)
 export const auth = getAuth(firebaseApp)
+export const db=getFirestore(firebaseApp)

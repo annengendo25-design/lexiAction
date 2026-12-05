@@ -1,5 +1,6 @@
+import Courses from "./Courses.jsx";
 import { useState } from "react";
-function App(){
+function App({userId}){
   const [isDark,setIsDark]=useState(false)
   return(
     <main
@@ -15,6 +16,7 @@ function App(){
         :'bg-[#19D3EA] text-[#062B33]'}`}>
           Switch to {isDark ? 'light' :'dark'} mode
         </button>
+        <Courses key={userId} userId={userId}/>
       </section>
     </main>
   )

@@ -72,7 +72,7 @@ export default function AuthGate({children}){
                     {error && <p role="alert"
                     className="w-full">{error}</p>}
                     </header>
-                    {children}
+                    {children(user)}
                     </>
         )
     }
