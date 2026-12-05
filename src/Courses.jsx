@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useEffect, useState } from "react";
 import { addDoc,collection,onSnapshot,orderBy,query,serverTimestamp } from "firebase/firestore";
 import { db } from "./firebase";
@@ -97,6 +98,11 @@ export default function Courses({userId}){
                                 <h3 className="font-semibold">{course.name}</h3>
                                 {course.code && <p>{course.code}</p>}
                                 {course.lecturer && <p>{course.lecturer}</p>}
+                                <Link
+                                to={`/courses/${course.id}`}
+                                className="mt-3 inline-flex rounded-lg bg-[#22E5FF] px-3 py-2 text-sm font-semibold text-[#0A0F14]">
+                                Open Course
+                                </Link>
                             </li>
                         ))}
                     </ul>
