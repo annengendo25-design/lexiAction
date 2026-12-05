@@ -1,7 +1,7 @@
 import Courses from "./Courses.jsx";
 import { useState } from "react";
 import { BrowserRouter, NavLink, Navigate, Route, Routes } from 'react-router'
-import { BookOpen, LayoutDashboard, MessageSquare } from 'lucide-react'
+import { BookOpen, LayoutDashboard, MessageSquare, Moon, Sun } from 'lucide-react'
 
 const navigation=[
   {to:'/',label:'Dashboard',Icon:LayoutDashboard},
@@ -35,8 +35,14 @@ function App({userId}){
                 </nav>
                 <button type="button"
                 onClick={()=>setIsDark((current)=>!current)}
-                className="mt-4 rounded-lg border px-3 py-2 text-sm">
-                  Switch to {isDark ? 'light' : 'dark'}mode
+                aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                className="grid size-11 place-items-center rounded-lg border border-current/20 hover:bg-cyan-400/15 focus-visible:outline-2 focus-visible:outline-offset-2">
+                  {isDark ? (
+                    <Moon aria-hidden="true" className="size-5 text-[#22E5FF]"/>
+                  ):(
+                    <Sun aria-hidden="true" className="size-5 text-[#062B33]"/>
+                  )}
                   </button> 
                   </aside>
                     <main className="min-w-0 p-4 sm:p-8">
