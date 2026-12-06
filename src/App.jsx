@@ -1,3 +1,4 @@
+import Dashboard from "./Dashboard.jsx";
 import Courses from "./Courses.jsx";
 import CourseDetails from "./CourseDetails.jsx";
 import StudyMaterial from "./StudyMaterial.jsx";
@@ -51,13 +52,7 @@ function App({userId}){
                       <Routes>
                         <Route
                         path="/"
-                        element={
-                          <>
-                          <h1 className="text-3xl font-bold">Dashboard</h1>
-                          <p className="mt-2">Your study task and deadlines will appear here.</p>
-                          </>
-                        }
-                        />
+                        element={<Dashboard key={userId} userId={userId}/>}></Route>
                         <Route
                         path="/courses"
                         element={<Courses key={userId} userId={userId}/>}></Route>
