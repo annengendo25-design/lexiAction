@@ -107,11 +107,13 @@ import { addDoc,
         )
     })
     return(
-        <section className="max-w-3xl">
+        <section className="w-full max-w-6xl">
             <h1 className="text-3xl font-bold">Dashboard</h1>
             <p className="mt-2">
                 {tasks.filter((task)=>!task.completed).length} unfinished tasks
             </p>
+            <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+                <div className="min-w-0 lg:col-start-2 lg:row-start-1">
             {courses.length === 0 ? (
                 <p className="mt-6">
                     <Link to="/courses"
@@ -121,7 +123,7 @@ import { addDoc,
                     to start tracking study tasks.
                 </p>
                 ):(
-                    <form className="mt-6 rounded-xl border p-4"
+                    <form className="rounded-xl border border-current/15 p-5"
                     onSubmit={handleAddTask}>
                         <fieldset disabled={isSaving}
                         className="grid gap-4">
@@ -162,7 +164,9 @@ import { addDoc,
                 {message && (
                     <p role={message.error ? 'alert':'status'} className="mt-3">{message.text}</p>
                 )}
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+                </div>
+                <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                     <h2 className="text-xl font-semibold">Study Tasks</h2>
                     <label className="flex flex-wrap items-center gap-2">
                         Filter by course
@@ -199,6 +203,8 @@ import { addDoc,
                         ))}
                     </ul>
                 )}
+                </div>
+                </div>
         </section>
     )
  }
