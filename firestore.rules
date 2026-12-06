@@ -7,7 +7,7 @@ service cloud.firestore {
                       && request.auth.uid == userId;
 }
     match /users/{userId}/courses/{courseId} {
-      allow read, create: if request.auth != null
+      allow read, create, update: if request.auth != null
                           && request.auth.uid == userId;
     }
   }
