@@ -62,7 +62,7 @@ export default function AuthGate({children}){
     }
     if(user){
         return(
-            <>
+            <div className="flex min-h-screen flex-col">
             <header className="flex flex-wrap items-center justify-between gap-3 bg-[#062B33] p-4 text-white">
                 <span className="break-all">{user.email}</span>
                 <button type="button"
@@ -73,7 +73,7 @@ export default function AuthGate({children}){
                     className="w-full">{error}</p>}
                     </header>
                     {children(user)}
-                    </>
+                    </div>
         )
     }
     const formTitle=isCreatingAccount ? 'Create Account':'Sign In'

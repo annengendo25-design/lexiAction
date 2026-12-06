@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ArrowLeft } from "lucide-react";
 import {addDoc, collection, serverTimestamp } from 'firebase/firestore'
 import {Link, useNavigate, useParams } from 'react-router'
 import { db } from './firebase'
@@ -65,8 +66,9 @@ export default function StudyMaterial({userId}){
     }
     return(
         <section className="max-w-2xl">
-            <Link to={courseUrl} className="text-sm font-medium underline">
-            Back to course</Link>
+            <Link to={courseUrl} className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium hover:bg-cyan-400/10 focus-visible:outline-2 focus-visible:outline-offset-2">
+            <ArrowLeft aria-hidden="true" className="size-4"/>
+            Back to Course</Link>
             <h1 className="mt-4 text-3xl font-bold">Add Study Material</h1>
             <form onSubmit={handleSave} className="mt-6">
                 <fieldset disabled={isSaving} className="grid gap-4">

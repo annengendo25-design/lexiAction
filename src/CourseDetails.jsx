@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ArrowLeft } from "lucide-react";
 import { doc, onSnapshot } from 'firebase/firestore'
 import { Link, useParams } from 'react-router'
 import { db } from "./firebase";
@@ -25,7 +26,8 @@ export default function CourseDetails({userId}){
         },[userId,courseId])
         return(
             <section>
-                <Link to="/courses" className="text-sm font-medium underline">
+                <Link to="/courses" className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium hover:bg-cyan-400/10 focus-visible:outline-2 focus-visible:outline-offset-2">
+                <ArrowLeft aria-hidden="true" className="size-4"/>
                 Back to My Courses</Link>
                 {error && <p role="alert" className="mt-4">{error}</p>}
                 {!error && course === undefined &&(

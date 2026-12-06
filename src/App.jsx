@@ -20,10 +20,10 @@ function App({userId}){
   },[isDark])
   return(
     <BrowserRouter>
-    <div className={`grid min-h-screen content-start md:grid-cols-[15rem_minmax(0,1fr)] ${
+    <div className={`grid min-h-0 flex-1 md:grid-cols-[15rem_minmax(0,1fr)] ${
           isDark ? 'bg-[#0A0F14] text-white' : 'bg-cyan-50 text-[#062B33]'}`}
           style={{colorScheme: isDark ? 'dark': 'light'}}>
-          <aside className={`border-b p-4 md:border-b-0 md:border-r ${
+          <aside className={`border-b p-4 md:border-b-0 md:border-r flex flex-col ${
             isDark ? 'border-slate-700 bg-[#141C23]' : 'border-cyan-200 bg-white'}`}>
             <p className="text-xl font-bold">LexiAction</p>
             <nav aria-label="Main navigation" className="mt-4 flex flex-wrap gap-2 md:flex-col">
@@ -46,7 +46,7 @@ function App({userId}){
                 onClick={()=>setIsDark((current)=>!current)}
                 aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
                 title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                className="grid size-11 place-items-center rounded-lg border border-current/20 hover:bg-cyan-400/15 focus-visible:outline-2 focus-visible:outline-offset-2">
+                className="grid size-11 place-items-center rounded-lg border border-current/20 hover:bg-cyan-400/15 focus-visible:outline-2 focus-visible:outline-offset-2 mt-4 self-start md:mt-auto">
                   {isDark ? (
                     <Moon aria-hidden="true" className="size-5 text-[#22E5FF]"/>
                   ):(

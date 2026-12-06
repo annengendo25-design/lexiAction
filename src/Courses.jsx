@@ -60,90 +60,102 @@ export default function Courses({userId}){
         }
     }
     return(
-        <section className="mt-8 w-full">
+        <section className="w-full max-w-6xl">
             <h2 className="text-2xl font-bold">My Courses</h2>
-            <form onSubmit={handleSaveCourse} className="mt-4"
-            id="course-form"
-            key={editingCourse?.id ?? 'new'}>
-                <fieldset disabled={isSaving} className="grid gap-3">
-                    <legend className="mb-3 font-semibold">
-                        {editingCourse ?   `Editing ${editingCourse.name} `:'Add a course'}
-                    </legend>
-                    <label className="grid gap-1">
-                        Course name
-                        <input name="name"
-                        required
-                        defaultValue={editingCourse?.name ?? ''}
-                        className="rounded-lg border p-2" />
-                    </label>
-                    <label className="grid gap-1">
-                        Course code(optional)
-                        <input name="code"
-                        defaultValue={editingCourse?.code ?? ''}
-                        className="rounded-lg border p-2" />
-                    </label>
-                    <label className="grid gap-1">
-                        Lecturer's name(optional)
-                        <input name="lecturer"
-                        defaultValue={editingCourse?.lecturer ?? ''}
-                        className="rounded-lg border p-2" />
-                    </label>
-                    <div className="flex flex-wrap gap-2">
-                    <button
-                    type="submit"
-                    className="rounded-lg bg-[#22E5FF] px-4 py-2 font-semibold text-[#0A0F14] disabled:opacity-60">
-                        {isSaving ? 'Saving....':editingCourse ? 'Save Changes':'Add Course'}
-                    </button>
-                    {editingCourse && (
-                        <button
-                        type="button"
-                        onClick={()=>{
-                            setEditingCourse(null)
-                            setSaveMessage(null)
-                        }}
-                        className="rounded-lg border px-4 py-2">Cancel Edit
-                        </button>
+            <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+                <div className="min-w-0">
+                    <h3 className="mb-4 text-lg font-semibold">Saved Courses</h3>
+                    {isLoading && <p role="status">Loading courses....</p>}
+                    {loadError && <p role="alert">{loadError}</p>}
+                    {!isLoading && !loadError && courses.length === 0 && (
+                        <p>No courses yet.Add your first course using the form.</p>
                     )}
-                    </div>
-                </fieldset>
-            </form>
-            {saveMessage && (
-                <p role={saveMessage.error ? 'alert':'status'} className="mt-3">
-                    {saveMessage.text}
-                </p>
-            )}
-            <div className="mt-6">
-                {isLoading && <p role="status">Loading courses...</p>}
-                {loadError && <p role="alert">{loadError}</p>}
-                {!isLoading && !loadError && courses.length=== 0 &&(
-                    <p>No courses yet.Add your first course above.</p>
-                )}
-                {!loadError && (
-                    <ul className="grid gap-3">
-                        {courses.map((course)=>(
-                            <li key={course.id} className="rounded-lg border p-4">
-                                <h3 className="font-semibold">{course.name}</h3>
-                                {course.code && <p>{course.code}</p>}
-                                {course.lecturer && <p>{course.lecturer}</p>}
-                                <Link
-                                to={`/courses/${course.id}`}
-                                className="mt-3 inline-flex rounded-lg bg-[#22E5FF] px-3 py-2 text-sm font-semibold text-[#0A0F14]">
-                                Open Course
-                                </Link>
-                                <button type="button"
-                                disabled={isSaving}
-                                onClick={()=>{
-                                    setEditingCourse(course)
-                                    setSaveMessage(null)
-                                    document.getElementById('course-form')?.scrollIntoView()
-                                }}
-                                className="rounded-lg border px-3 py-2 text-sm disabled:opacity-60">
-                                    Edit
+                    {!loadError && (
+                        <ul className="grid gap-3">
+                            {courses.map((course)=>(
+                                <li key={course.id} className="rounded-xl border border-current/15 p-4">
+                                    <h4 className="break-words font-semibold">{course.name}</h4>
+                                    {course.code && <p>{course.code}</p>}
+                                    {course.lecturer && <p>{course.lecturer}</p>}
+                                    <div className="mt-3 flex flex-wrap gap-2">
+                                        <Link
+                                        to={`/courses/${course.id}`}
+                                        className="rounded-lg bg-[#22E5FF] px-3 py-2 text-sm font-semibold text-[#0A0F14]">
+                                            Open Course
+                                        </Link>
+                                        <button
+                                        type="button"
+                                        disabled={isSaving}
+                                        onClick={()=>{
+                                            setEditingCourse(course)
+                                            setSaveMessage(null)
+                                            document.getElementById('course-form')?.scrollIntoView()
+                                        }}
+                                        className="rounded-lg border border-current/20 px-3 py-2 text-sm disabled:opacity-60">
+                                            Edit
+                                        </button>
+                                    </div>
+                              </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+                <div className="min-w-0">
+                    <form id="course-form"
+                    key={editingCourse?.id ?? 'new'}
+                    onSubmit={handleSaveCourse}
+                    className="rounded-xl border border-current/15 p-5">
+                        <fieldset disabled={isSaving}
+                        className="grid min-w-0 gap-3">
+                            <legend className="mb-3 break-words font-semibold">
+                                {editingCourse ? `Editing ${editingCourse.name}`: 'Add a course'}
+                            </legend>
+                            <label className="grid gap-1">
+                                Course name
+                                <input name="name"
+                                required
+                                defaultValue={editingCourse?.name ?? ''}
+                                className="w-full min-w-0 rounded-lg border border-current/25 p-2" />
+                            </label>
+                            <label className="grid gap-1">
+                                Course code(optional)
+                                <input name="code"
+                                defaultValue={editingCourse?.code ?? ''}
+                                className="w-full min-w-0 rounded-lg border border-current/25 p-2" />
+                            </label>
+                            <label className="grid gap-1">
+                                Lecturer's name(optional)
+                                <input name="lecturer"
+                                defaultValue={editingCourse?.lecturer ?? ''}
+                                className="w-full min-w-0 rounded-lg border border-current/25 p-2" />
+                            </label>
+                            <div className="flex flex-wrap gap-2">
+                                <button
+                                type="submit"
+                                className="rounded-lg bg-[#22E5FF] px-4 py-2 font-semibold text-[#0A0F14] disabled:opacity-60">
+                                    {isSaving ? 'Saving....' : editingCourse ? 'Save Changes':'Add Course'}
                                 </button>
-                            </li>
-                        ))}
-                    </ul>
-                )}
+                                {editingCourse && (
+                                    <button
+                                    type="button"
+                                    onClick={()=>{
+                                        setEditingCourse(null)
+                                        setSaveMessage(null)
+                                    }}
+                                    className="rounded-lg border border-current/20 px-4 py-2">
+                                        Cancel Edit
+                                    </button>
+                                )}
+                            </div>
+                        </fieldset>
+                    </form>
+                    {saveMessage && (
+                        <p role={saveMessage.error ? 'alert':'status'}
+                        className="mt-3">
+                            {saveMessage.text}
+                        </p>
+                    )}
+                </div>
             </div>
         </section>
     )
