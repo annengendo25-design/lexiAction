@@ -2,7 +2,7 @@ import Dashboard from "./Dashboard.jsx";
 import Courses from "./Courses.jsx";
 import CourseDetails from "./CourseDetails.jsx";
 import StudyMaterial from "./StudyMaterial.jsx";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BrowserRouter, NavLink, Navigate, Route, Routes } from 'react-router'
 import { BookOpen, LayoutDashboard, MessageSquare, Moon, Sun } from 'lucide-react'
 
@@ -12,11 +12,17 @@ const navigation=[
   {to:'/ask-my-notes',label:'Ask My Notes',Icon:MessageSquare},
 ]
 function App({userId}){
-  const [isDark,setIsDark]=useState(false)
+  const [isDark,setIsDark]=useState(
+    ()=>localStorage.getItem('lexiaction-theme') === 'dark',
+  )
+  useEffect(()=>{
+    localStorage.setItem('lexiaction-theme',isDark ? 'dark':'light')
+  },[isDark])
   return(
     <BrowserRouter>
     <div className={`grid min-h-screen content-start md:grid-cols-[15rem_minmax(0,1fr)] ${
-          isDark ? 'bg-[#0A0F14] text-white' : 'bg-cyan-50 text-[#062B33]'}`}>
+          isDark ? 'bg-[#0A0F14] text-white' : 'bg-cyan-50 text-[#062B33]'}`}
+          style={{colorScheme: isDark ? 'dark': 'light'}}>
           <aside className={`border-b p-4 md:border-b-0 md:border-r ${
             isDark ? 'border-slate-700 bg-[#141C23]' : 'border-cyan-200 bg-white'}`}>
             <p className="text-xl font-bold">LexiAction</p>
