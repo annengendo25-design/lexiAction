@@ -53,7 +53,7 @@ export default function StudyMaterial({userId}){
                 title,
                 text,
                 sourceType: hasPdf ? 'pdf':'notes',
-                ...Link(hasPdf ? {fileName:file.name}:{}),
+                ...(hasPdf ? {fileName:file.name}:{}),
                 createdAt:serverTimestamp(),
             })
             navigate(courseUrl,{replace:true,state:{materialSaved:true}})
