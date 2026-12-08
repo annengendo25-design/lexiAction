@@ -6,6 +6,10 @@ service cloud.firestore {
   allow read, create, update: if request.auth != null
     && request.auth.uid == userId;
 }
+match /users/{userId}/settings/theme {
+  allow read, create, update: if request.auth != null
+   && request.auth.uid == userId;
+}
 match /users/{userId}/tasks/{taskId} {
   allow read, create, update: if request.auth != null
    && request.auth.uid == userId;

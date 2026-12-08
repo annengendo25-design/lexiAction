@@ -1,4 +1,6 @@
 import Dashboard from "./Dashboard.jsx";
+import { doc, onSnapshot, setDoc } from 'firebase/firestore'
+import { db } from './firebase'
 import Courses from "./Courses.jsx";
 import CourseDetails from "./CourseDetails.jsx";
 import StudyMaterial from "./StudyMaterial.jsx";
@@ -12,12 +14,36 @@ const navigation=[
   {to:'/ask-my-notes',label:'Ask My Notes',Icon:MessageSquare},
 ]
 function App({userId}){
-  const [isDark,setIsDark]=useState(
-    ()=>localStorage.getItem('lexiaction-theme') === 'dark',
-  )
+  const [isDark,setIsDark]=useState(false)
+  const[themeReady,setThemeReady]=useState(false)
+  const[themeError,setThemeError]=useState('')
   useEffect(()=>{
-    localStorage.setItem('lexiaction-theme',isDark ? 'dark':'light')
-  },[isDark])
+    const themeRef=doc(db,'users',userId,'settings','theme')
+    return onSnapshot(
+      themeRef,
+      (snapshot)=>{
+        setIsDark(snapshot.data()?.isDark === true)
+        setThemeReady(true)
+        setThemeError('')
+      },
+      ()=>{
+        setThemeReady(false)
+        setThemeError('Could not load your theme preference.')
+      },
+    )
+  },[userId])
+  async function toggleTheme(){
+    setThemeReady(false)
+    setThemeError('')
+    try{
+      const themeRef=doc(db,'users',userId,'settings','theme')
+      await setDoc(themeRef,{isDark:!isDark},{merge:true})
+    } catch{
+      setThemeError('Could not save your theme.Try again.')
+    } finally{
+      setThemeReady(true)
+    }
+  }
   return(
     <BrowserRouter>
     <div className={`grid min-h-0 flex-1 md:grid-cols-[15rem_minmax(0,1fr)] ${
@@ -43,7 +69,8 @@ function App({userId}){
                ))}
                 </nav>
                 <button type="button"
-                onClick={()=>setIsDark((current)=>!current)}
+                onClick={toggleTheme}
+                disabled={!themeReady}
                 aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
                 title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
                 className="grid size-11 place-items-center rounded-lg border border-current/20 hover:bg-cyan-400/15 focus-visible:outline-2 focus-visible:outline-offset-2 mt-4 self-start md:mt-auto">
@@ -53,6 +80,8 @@ function App({userId}){
                     <Sun aria-hidden="true" className="size-5 text-[#062B33]"/>
                   )}
                   </button> 
+                  {themeError && <p role="alert"
+                  className="mt-2 text-sm">{themeError}</p>}
                   </aside>
                     <main className="min-w-0 p-4 sm:p-8">
                       <Routes>
