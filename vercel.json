@@ -1,12 +1,12 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/courses/:path*",
       "destination": "/index.html"
     },
     {
-      "source":"/ask-my-notes",
-      "destination":"/index.html"
+      "source": "/ask-my-notes",
+      "destination": "/index.html"
     }
   ]
 }
