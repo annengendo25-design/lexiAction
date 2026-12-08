@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { collection,onSnapshot,orderBy,query } from "firebase/firestore";
+import StudyPlanPreview from "./StudyPlanPreview.jsx";
 import { Link,useLocation } from "react-router";
 import { db } from "./firebase";
 import EditStudyMaterial from "./EditStudyMaterial.jsx";
@@ -46,6 +47,7 @@ export default function StudyMaterialsList({userId,courseId}){
                                     <p className="mt-2 break-words text-sm opacity-80">PDF . {material.fileName}</p>
                                 )}
                                 <p className="mt-3 whitespace-pre-wrap break-words">{material.text}</p>
+                                <StudyPlanPreview text={material.text}/>
                                 <EditStudyMaterial
                                 userId={userId}
                                 courseId={courseId}
