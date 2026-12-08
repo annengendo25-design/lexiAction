@@ -21,7 +21,7 @@ export default function StudyPlanPreview({text}){
             })
             const data=await response.json().catch(()=>null)
             if(!response.ok || typeof data?.plan !== 'string'){
-                throw new Error(data?.error || 'Could not reach the study plan API.Check thet both terminals are running.')
+                throw new Error(data?.error || 'The study plan API did not return a valid response.')
             }
             setPlan(data.plan)
         } catch(requestError){
@@ -46,7 +46,7 @@ export default function StudyPlanPreview({text}){
             {plan && (
                 <section className="mt-4 rounded-lg border p-4">
                     <h3 className="font-semibold">Study Plan</h3>
-                    <p className="mt-2 whitepace-pre-wrap break-words">{plan}</p>
+                    <p className="mt-2 whitespace-pre-wrap break-words">{plan}</p>
                 </section>
             )}
         </div>
