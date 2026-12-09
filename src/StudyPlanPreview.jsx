@@ -1,6 +1,7 @@
 import { useState } from "react";
+import SaveStudyPlanTasks from './SaveStudyPlanTasks.jsx'
 import{ auth } from './firebase'
-export default function StudyPlanPreview({text}){
+export default function StudyPlanPreview({text,userId,courseId}){
     const[plan,setPlan]=useState('')
     const[error,setError]=useState('')
     const[isGenerating,setIsGenerating]=useState(false)
@@ -47,6 +48,14 @@ export default function StudyPlanPreview({text}){
                 <section className="mt-4 rounded-lg border p-4">
                     <h3 className="font-semibold">Study Plan</h3>
                     <p className="mt-2 whitespace-pre-wrap break-words">{plan}</p>
+                    <p className="mt-2 whitespace-pre-wrap break-words">{plan}</p>
+
+<SaveStudyPlanTasks
+  key={plan}
+  plan={plan}
+  userId={userId}
+  courseId={courseId}
+/>
                 </section>
             )}
         </div>

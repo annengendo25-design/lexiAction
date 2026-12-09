@@ -47,7 +47,9 @@ export default function StudyMaterialsList({userId,courseId}){
                                     <p className="mt-2 break-words text-sm opacity-80">PDF . {material.fileName}</p>
                                 )}
                                 <p className="mt-3 whitespace-pre-wrap break-words">{material.text}</p>
-                                <StudyPlanPreview text={material.text}/>
+                                <StudyPlanPreview text={material.text}
+                                userId={userId}
+                                courseId={courseId}/>
                                 <EditStudyMaterial
                                 userId={userId}
                                 courseId={courseId}
