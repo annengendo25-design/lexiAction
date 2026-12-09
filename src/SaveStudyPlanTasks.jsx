@@ -53,11 +53,12 @@ export default function SaveStudyPlanTasks({plan,userId,courseId}){
         setIsSaving(true)
         setMessage(null)
         try{
-            const batch=writeBatch
+            const batch=writeBatch(db)
             const tasksRef=collection(db,'users',userId,'tasks')
             for(const task of tasks){
                 batch.set(doc(tasksRef),{
                     ...task,
+                    courseId,
                     completed:false,
                     createdAt:serverTimestamp(),
                 })

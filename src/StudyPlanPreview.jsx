@@ -48,7 +48,6 @@ export default function StudyPlanPreview({text,userId,courseId}){
                 <section className="mt-4 rounded-lg border p-4">
                     <h3 className="font-semibold">Study Plan</h3>
                     <p className="mt-2 whitespace-pre-wrap break-words">{plan}</p>
-                    <p className="mt-2 whitespace-pre-wrap break-words">{plan}</p>
 
 <SaveStudyPlanTasks
   key={plan}
