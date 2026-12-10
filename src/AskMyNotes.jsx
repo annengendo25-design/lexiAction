@@ -1,7 +1,8 @@
 import { useEffect,useRef,useState } from "react";
 import { collection,getDocs,orderBy,query } from "firebase/firestore";
 import{auth,db} from './firebase'
-import{Mic,Volume2} from 'lucide-react'
+import{Mic,Volume2,MessageSquare} from 'lucide-react'
+import { Link } from "react-router";
 export default function AskMyNotes({userId}){
     const[courses,setCourses]=useState(null)
     const[courseId,setCourseId]=useState('')
@@ -26,29 +27,38 @@ export default function AskMyNotes({userId}){
     },[userId])
     return(
         <section className="w-full max-w-3xl">
-            <h1 className="text-3xl font-bold">Ask My Notes</h1>
-            <p className="mt-2">Choose a study material and ask a question about it.</p>
+            <header className="flex items-start gap-4">
+                <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#22E5FF]/20">
+                <MessageSquare aria-hidden="true" className="size-6"/>
+                </div>
+                <div>
+                    <h1 className="text-3xl font-bold tracking-tight">Ask My Notes</h1>
+                    <p className="mt-1 text-sm opacity-80">Ask about a saved note or PDF and see the excerpt behind the answer.</p>
+                </div>
+            </header>
             {courseError && <p role="alert" className="mt-4">{courseError}</p>}
             {!courseError && courses ===null && <p role="status" className="mt-4">Loading courses....</p>}
             {courses?.length ===0 && <p className="mt-4">Add a course first in My Courses</p>}
             {courses?.length> 0 &&(
-                <label className="mt-6 grid w-full max-w-sm gap-2 text-sm font-medium">
-                    Course
-                    <select 
+                <div className="mt-6 rounded-2xl border border-current/15 bg-cyan-500/5 p-5">
+                    <label htmlFor="notes-course" className="block text-sm font-semibold">
+                        Course
+                    </label>
+                    <select id="notes-course"
                     value={courseId}
                     onChange={(event)=>setCourseId(event.target.value)}
-                    className="w-full rounded-lg border border-current/25 px-3 py-2">
+                    className="mt-2 block w-full max-w-sm rounded-lg border border-current/25 px-3 py-2.5 focus-visible:outline-2 focus-visible:outline-cyan-500">
                         <option value="">Choose a course</option>
                         {courses.map((course)=>(
-                            <option value={course.id}
-                            key={course.id}>{course.name}</option>
+                            <option value={course.id} key={course.id}>{course.name}</option>
                         ))}
                     </select>
-                </label>
+                    {!courseId && (
+                        <p className="mt-3 text-sm opacity-80">Select a course to see its saved notes and PDFs.</p>
+                    )}
+                </div>
             )}
-            {courses?.length > 0 && !courseId && (
-                <p className="mt-4 rounded-lg border border-current/15 p-4 text-sm">Select a course above to see its saved notes and PDFS.</p>
-            )}
+           
             {courseId && <NotesQuestionForm key={courseId}
             userId={userId}
             courseId={courseId}/>}
@@ -172,7 +182,19 @@ function NotesQuestionForm({userId,courseId}){
     }
     if(loadError) return <p role="alert" className="mt-4">{loadError}</p>
     if(materials === null) return <p role="status" className="mt-4">Loading study materials....</p>
-    if(materials.length === 0) return <p className="mt-4">Add a study material to this course first.</p>
+    if(materials.length === 0){
+        return(
+            <div className="mt-4 rounded-2xl border border-dashed border-current/25 p-5">
+                <h2 className="font-semibold">No study materials in this course yet</h2>
+                <p className="mt-1 text-sm opacity-80">Add lecture notes or a PDF,then come back to ask a question.</p>
+                <Link
+                to={`/courses/${courseId}/materials/new`}
+                className="mt-4 inline-flex rounded-lg bg-[#22E5FF] px-4 py-2 text-sm font-semibold text-[#0A0F14]">
+                    Add a Study Material
+                </Link>
+            </div>
+        )
+    }
     return(
         <>
         <form onSubmit={handleAsk} className="mt-4 rounded-xl border border-current/15 p-5">
