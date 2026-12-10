@@ -38,3 +38,7 @@ Use the [live app](https://lexiaction-project.vercel.app) to try the AI features
 - **Scheduling study time** — I used AI to suggest tasks and estimate durations, then used app logic to fit those tasks around the student’s daily time budget and deadlines.
 - **Showing evidence for answers** — I checked AI-generated excerpts against the saved material so students could see where an answer came from.
 - **Debugging deployment** — I learned to verify that Vercel was serving the intended Git commit and to test the API routes separately from the React pages.
+
+## Current limitations
+
+PDF extraction works with selectable text. Image-only scans need to be transcribed or converted to text first. Voice features depend on browser support and microphone access.
