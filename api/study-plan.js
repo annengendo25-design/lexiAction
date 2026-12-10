@@ -63,7 +63,7 @@ export default {
         },
         body: JSON.stringify({
           model: 'openrouter/free',
-          max_tokens: 1000,
+          max_tokens: 3000,
           messages: [
             {
               role: 'system',
@@ -112,6 +112,7 @@ export default {
           model:result?.model,
           finishReason:choice?.finish_reason,
           completionTokens:result?.usage?.completion_tokens,
+          reasoningTokens:result?.usage?.completion_tokens_details?.reasoning_tokens,
           code:result?.error?.code,
         })
       }
