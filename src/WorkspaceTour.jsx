@@ -2,7 +2,7 @@ import { useEffect,useState } from "react";
 import { doc,getDoc,setDoc } from "firebase/firestore";
 import { useNavigate } from "react-router";
 import{ db } from './firebase'
-const stope=[
+const stops=[
     {route:'/courses',title:'My Courses',text:'Add a course.Open it to find Add Study Material,where you can paste notes or upload a PDF.'},
     {route:'/',title:'Dashboard',text:'Find your saved study sessions, deadlines, and completed tasks here.'},
     {route:'/ask-my-notes',title:'Ask My Notes', text:'Choose a saved material, then type or speak a question about it.'},
@@ -23,9 +23,10 @@ export default function WorkspaceTour({userId}){
     },[userId])
     useEffect(()=>{
         if(step === null) return
-        const link=document.querySelector('`[data-tour="${stops[step].route}"]`')
+        const link=document.querySelector(`[data-tour="${stops[step].route}"]`)
         link?.classList.add('ring-2', 'ring-cyan-500', 'ring-offset-2')
-        return()=> link?.classList.remove('ring-2', 'ring-cyan-500', 'ring-offset-2')
+        return()=>{ link?.classList.remove('ring-2', 'ring-cyan-500', 'ring-offset-2')
+        }
     },[step])
     async function finish(){
         setSaving(true)
