@@ -55,7 +55,7 @@ export default {
         return Response.json({ error: 'Sign in again, then try once more.' }, { status: 401 })
       }
 
-      const modelResponse = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      const modelRequest = {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${OPENROUTER_API_KEY}`,
@@ -82,22 +82,43 @@ export default {
             { role: 'user', content: text },
           ],
         }),
-        signal: AbortSignal.timeout(45000),
-      })
-
-      if (!modelResponse.ok) {
-        console.error('OpenRouter request failed:', modelResponse.status)
-        return Response.json({ error: 'Could not generate a study plan. Try again shortly.' }, { status: 502 })
       }
 
-      const result = await modelResponse.json()
-      const plan = result.choices?.[0]?.message?.content
-
-      if (typeof plan !== 'string' || !plan.trim()) {
-        return Response.json({ error: 'The model returned an empty plan. Try again.' }, { status: 502 })
+      for(let attempt =1; attempt <=2; attempt++){
+        const modelResponse=await fetch('https://openrouter.ai/api/v1/chat/completions',
+          {
+            ...modelRequest,
+            signal:AbortSignal.timeout(22000),
+          },
+        )
+        const result=await modelResponse.json().catch(()=>null)
+        if (!modelResponse.ok){
+          console.error('OpenRouter study plan request failed:',{
+            status:modelResponse.status,
+            code:result?.error?.code,
+          })
+          return Response.json(
+            {error:'Could not generate a study plan.Try again shortly.'},
+            {status:502},
+          )
+        }
+        const choice=result?.choices?.[0]
+        const plan=choice?.message?.content
+        if(typeof plan === 'string' && plan.trim()){
+          return Response.json({plan:plan.trim()})
+        }
+        console.warn('OpenRouter study plan response contained no text:',{
+          attempt,
+          model:result?.model,
+          finishReason:choice?.finish_reason,
+          completionTokens:result?.usage?.completion_tokens,
+          code:result?.error?.code,
+        })
       }
-
-      return Response.json({ plan: plan.trim() })
+      return Response.json(
+        {error:'No study plan came back after two attempts.Try again shortly.'},
+        {status:502},
+      )
     } catch (error) {
       console.error('Study plan request failed:', error.name)
       return Response.json({ error: 'The request failed or timed out. Try again.' }, { status: 502 })
