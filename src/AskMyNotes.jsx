@@ -1,6 +1,7 @@
-import { useEffect,useState } from "react";
+import { useEffect,useRef,useState } from "react";
 import { collection,getDocs,orderBy,query } from "firebase/firestore";
 import{auth,db} from './firebase'
+import{Mic,Volume2} from 'lucide-react'
 export default function AskMyNotes({userId}){
     const[courses,setCourses]=useState(null)
     const[courseId,setCourseId]=useState('')
@@ -56,6 +57,61 @@ function NotesQuestionForm({userId,courseId}){
     const[error,setError]=useState('')
     const[reply,setReply]=useState(null)
     const[isAsking,setIsAsking]=useState(false)
+    const [questionText,setQuestionText]=useState('')
+    const[isListening,setIsListening]=useState(false)
+    const[voiceError,setVoiceError]=useState('')
+    const recognitionRef=useRef(null)
+    const SpeechRecognition=window.SpeechRecognition ?? window.webkitSpeechRecognition
+    const canSpeak='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window
+    useEffect(()=>{
+        return()=>{
+            const recognition=recognitionRef.current
+            if(recognition){
+                recognition.onresult=null
+                recognition.onerror=null
+                recognition.onend=null
+                recognition.abort()
+                recognitionRef.current=null
+            }
+            window.speechSynthesis?.cancel()
+        }
+    },[])
+    function speakQuestion(){
+        if(!SpeechRecognition || recognitionRef.current) return
+        const recognition=new SpeechRecognition()
+        recognition.lang='en-KE'
+        recognition.interimResults=false
+        recognition.continuous=false
+        recognition.onresult=(event)=>{
+            setQuestionText(event.results[0][0].transcript.trim().slice(0, 500))
+        }
+        recognition.onerror=(event)=>{
+            if(event.error === 'not-allowed' || event.error === 'service-not-allowed'){
+                setVoiceError('Microphone access is unavailable.You can still type your question.')
+            } else if(event.error !== 'aborted'){
+                setVoiceError('Could not capture your question,Try again or type it below.')
+            }
+        }
+        recognition.onend= () =>{
+            recognitionRef.current=null
+            setIsListening(false)
+        }
+        setVoiceError('')
+        window.speechSynthesis?.cancel()
+        recognitionRef.current=recognition
+        try{
+            recognition.start()
+            setIsListening(true)
+        } catch{
+            recognitionRef.current=null
+            setVoiceError('Could not start the microphone.You can still type your question.')
+        }
+    }
+    function readAnswer(){
+        if(!canSpeak || !reply?.answer)return
+        window.speechSynthesis.cancel()
+        window.speechSynthesis.speak(new SpeechSynthesisUtterance(reply.answer))
+    }
     useEffect(()=>{
         let active=true
         const materialsRef=collection(db,'users',userId,'courses',courseId,'materials')
@@ -75,6 +131,7 @@ function NotesQuestionForm({userId,courseId}){
     },[userId,courseId])
     async function handleAsk(event){
         event.preventDefault()
+        if(isListening || isAsking) return
         const data=new FormData(event.currentTarget)
         const question=data.get('question').trim()
         const material=materials.find((item)=>item.id === data.get('materialId'))
@@ -84,6 +141,7 @@ function NotesQuestionForm({userId,courseId}){
         }
         setIsAsking(true)
         setError('')
+        window.speechSynthesis?.cancel()
         setReply(null)
         try{
             const user=auth.currentUser
@@ -133,13 +191,29 @@ function NotesQuestionForm({userId,courseId}){
                             <label className="grid gap-1">
                                 Your question
                                 <textarea name="question"
+                                value={questionText}
+                                onChange={(event)=>setQuestionText(event.target.value)}
                                  required
                                  maxLength={500}
                                  rows={3}
                                  className="rounded-lg border border-current/25 p-2"></textarea>
                                  </label>
+                                 {SpeechRecognition && (
+                                    <button
+                                    type="button"
+                                    onClick={speakQuestion}
+                                    disabled={isListening}
+                                    className="inline-flex items-center gap-2 justify-self-start rounded-lg border border-current/25 px-3 py-2 text-sm font-medium disabled:opacity-60">
+                                        <Mic aria-hidden="true"
+                                        className="size-4"/>
+                                        {isListening ? 'listening....':'Speak Question'}
+                                    </button>
+                                 )}
+                                 {voiceError && <p role="alert"
+                                 className="text-sm">{voiceError}</p>}
                                  <button
                                  type="submit"
+                                 disabled={isListening}
                                  className="justify-self-start rounded-lg bg-[#22E5FF] px-4 py-2 font-semibold text-[#0A0F14]">
                                     {isAsking ? 'Looking through your material....':'Ask Question'}
                                     </button>
@@ -151,6 +225,16 @@ function NotesQuestionForm({userId,courseId}){
                                         <div className="mt-6 rounded-xl border border-current/15 p-5">
                                             <h2 className="font-semibold">Answer</h2>
                                             <p className="mt-2 whitespace-pre-wrap">{reply.answer}</p>
+                                            {canSpeak && (
+                                                <button
+                                                type="button"
+                                                onClick={readAnswer}
+                                                disabled={isListening}
+                                                className="mt-3 inline-flex items-center gap-2 rounded-lg border border-current/25 px-3 py-2 text-sm font-medium disabled:opacity-60">
+                                                    <Volume2 aria-hidden="true" className="size-4"/>
+                                                    Read Aloud
+                                                </button>
+                                            )}
                                             {reply.excerpt && (
                                                 <div className="mt-4 border-l-2 border-cyan-400 pl-3">
                                                     <h3 className="font-semibold">{reply.title}</h3>
