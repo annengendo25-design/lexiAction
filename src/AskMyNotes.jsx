@@ -32,11 +32,12 @@ export default function AskMyNotes({userId}){
             {!courseError && courses ===null && <p role="status" className="mt-4">Loading courses....</p>}
             {courses?.length ===0 && <p className="mt-4">Add a course first in My Courses</p>}
             {courses?.length> 0 &&(
-                <label className="mt-6 max-w-sm gap-1">
+                <label className="mt-6 grid w-full max-w-sm gap-2 text-sm font-medium">
                     Course
                     <select 
                     value={courseId}
-                    onChange={(event)=>setCourseId(event.target.value)}>
+                    onChange={(event)=>setCourseId(event.target.value)}
+                    className="w-full rounded-lg border border-current/25 px-3 py-2">
                         <option value="">Choose a course</option>
                         {courses.map((course)=>(
                             <option value={course.id}
@@ -44,6 +45,9 @@ export default function AskMyNotes({userId}){
                         ))}
                     </select>
                 </label>
+            )}
+            {courses?.length > 0 && !courseId && (
+                <p className="mt-4 rounded-lg border border-current/15 p-4 text-sm">Select a course above to see its saved notes and PDFS.</p>
             )}
             {courseId && <NotesQuestionForm key={courseId}
             userId={userId}
