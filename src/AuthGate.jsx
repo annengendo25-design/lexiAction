@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import LandingPage from "./LandingPage.jsx";
 import{
     ArrowRight,
     AtSign,
@@ -24,6 +25,7 @@ const errorMessage={
   'auth/operation-not-allowed': 'Enable Email/Password sign-in in Firebase.',
 }
 export default function AuthGate({children}){
+    const[showLanding,setShowLanding]=useState(()=>window.location.pathname === '/')
     const[user,setUser]=useState(undefined)
     const[isCreatingAccount,setIsCreatingAccount]=useState(false)
     const[showPassword,setShowPassword]=useState(false)
@@ -74,6 +76,19 @@ export default function AuthGate({children}){
                     </header>
                     {children(user)}
                     </div>
+        )
+    }
+    if(showLanding){
+        return(
+            <LandingPage onSignIn={()=>{
+                setIsCreatingAccount(false)
+                setShowLanding(false)
+            }}
+            onGetStarted={()=>{
+                setIsCreatingAccount(true)
+                setShowLanding(false)
+            }}
+            />
         )
     }
     const formTitle=isCreatingAccount ? 'Create Account':'Sign In'
