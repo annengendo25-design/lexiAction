@@ -1,4 +1,5 @@
 import Dashboard from "./Dashboard.jsx";
+import WorkspaceTour from "./WorkspaceTour.jsx";
 import { doc, onSnapshot, setDoc } from 'firebase/firestore'
 import { db } from './firebase'
 import Courses from "./Courses.jsx";
@@ -56,6 +57,7 @@ function App({userId}){
             <nav aria-label="Main navigation" className="mt-4 flex flex-wrap gap-2 md:flex-col">
               {navigation.map(({to,label,Icon})=>(
                 <NavLink
+                data-tour={to}
                 key={to}
                 to={to}
                 end={to === '/'}
@@ -83,6 +85,7 @@ function App({userId}){
                   </button> 
                   {themeError && <p role="alert"
                   className="mt-2 text-sm">{themeError}</p>}
+                  <WorkspaceTour key={userId} userId={userId}/>
                   </aside>
                     <main className="min-w-0 p-4 sm:p-8">
                       <Routes>
