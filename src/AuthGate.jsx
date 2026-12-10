@@ -15,6 +15,8 @@ import{
     onAuthStateChanged,
     signInWithEmailAndPassword,
     signOut,
+    GoogleAuthProvider,
+    signInWithPopup,
 } from 'firebase/auth'
 import { auth } from "./firebase";
 const errorMessage={
@@ -46,6 +48,22 @@ export default function AuthGate({children}){
             await authenticate(auth,email,password)
         } catch(authError){
             setError(errorMessage[authError.code]?? 'Autentication failed.Please try again.')
+        } finally{
+            setIsSubmitting(false)
+        }
+    }
+    async function handleGoogleSignIn(){
+        setError('')
+        setIsSubmitting(true)
+        try{
+            await signInWithPopup(auth,new GoogleAuthProvider())
+        } catch(error){
+           if(error.code !== 'auth/popup-closed-by-user'){
+            setError(error.code === 'auth/account-exists-with-different-credential'
+                ? 'This email already has an account.Sign in using your original method.'
+                :'Google sign-in failed.Try again or use email and password.'
+            )
+           } 
         } finally{
             setIsSubmitting(false)
         }
@@ -213,6 +231,10 @@ export default function AuthGate({children}){
                                                                                 <ArrowRight aria-hidden="true" className="size-4" />
                                                                                 </button>
                                                                             </form>
+                                                                            <button type="button"
+                                                                            onClick={handleGoogleSignIn}
+                                                                            disabled={isSubmitting}
+                                                                            className="mt-4 w-full rounded-lg border border-slate-600 px-4 py-3 font-semibold disabled:opacity-60">Continue with Google</button>
                                                                             </div>
                                                                             </section>
                                                                             </div> 
