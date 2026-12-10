@@ -3,7 +3,6 @@ import { ArrowLeft } from "lucide-react";
 import {addDoc, collection, serverTimestamp } from 'firebase/firestore'
 import {Link, useNavigate, useParams } from 'react-router'
 import { db } from './firebase'
-import { extractPdfText } from './extractPdfText.js'
 export default function StudyMaterial({userId}){
     const {courseId}=useParams()
     const navigate=useNavigate()
@@ -35,6 +34,7 @@ export default function StudyMaterial({userId}){
            let text=notes
            if(hasPdf){
             try{
+                const{extractPdfText}=await import('./extractPdfText.js')
                 text=await extractPdfText(file)
             } catch (pdfError){
                 console.error('Could not read PDF:',pdfError)
