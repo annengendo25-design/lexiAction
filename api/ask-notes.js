@@ -64,7 +64,7 @@ export default {
         },
         body: JSON.stringify({
           model: 'openrouter/free',
-          max_tokens: 1000,
+          max_tokens: 3000,
           messages: [
             {
               role: 'system',
@@ -89,10 +89,18 @@ export default {
       }
 
       const result = await modelResponse.json()
-      const content = result.choices?.[0]?.message?.content
-
-      if (typeof content !== 'string' || !content.trim()) {
-        return Response.json({ error: 'The model returned an empty answer. Try again.' }, { status: 502 })
+      const choice=result.choices?.[0]
+      const content=choice?.message?.content
+      if(typeof content !== 'string' || !content.trim()){
+        console.warn('OpenRouter Ask My Notes returned no text:',{
+          model:result.model,
+          finishReason:choice?.finish_reason,
+          completionTokens:result.usage?.completion_tokens,
+        })
+        return Response.json(
+          {error:'The model returned an empty answer.Try again.'},
+          {status:502},
+        )
       }
       let reply
       try{
