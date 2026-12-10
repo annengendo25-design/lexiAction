@@ -3,9 +3,21 @@ import { doc,getDoc,setDoc } from "firebase/firestore";
 import { useNavigate } from "react-router";
 import{ db } from './firebase'
 const stops=[
-    {route:'/courses',title:'My Courses',text:'Add a course.Open it to find Add Study Material,where you can paste notes or upload a PDF.'},
-    {route:'/',title:'Dashboard',text:'Find your saved study sessions, deadlines, and completed tasks here.'},
-    {route:'/ask-my-notes',title:'Ask My Notes', text:'Choose a saved material, then type or speak a question about it.'},
+    {
+        route:'/',
+        title:'Dashboard',
+        text:'Find your saved study sessions,deadlines,and completed tasks here.',
+    },
+    {
+        route:'/courses',
+        title:'My Courses',
+        text:'Open a course to add lecture notes or upload a PDF.',
+    },
+    {
+        route:'/ask-my-notes',
+        title:'Ask My Notes',
+        text:'Choose a course and a saved material,then type or speak a question.',
+    },
 ]
 export default function WorkspaceTour({userId}){
     const[step,setStep]=useState(null)
@@ -43,8 +55,10 @@ export default function WorkspaceTour({userId}){
     if(step === null){
         return(
             <button type="button"
-            onClick={()=>{setStep(0);navigate('/courses')}}
-            className="mt-3 self-start text-sm font-medium underline-offset-4 hover:underline">
+            onClick={()=>{
+            setStep(0)
+            navigate(stops[0].route)}}
+            className="mt-3 self-start rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-cyan-400/15 focus-visible:outline-2 focus-visible:outline-offset-2">
                 Site Tour
             </button>
         )
