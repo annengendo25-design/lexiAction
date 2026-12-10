@@ -118,6 +118,11 @@ export default function SaveStudyPlanTasks({plan,userId,courseId}){
         setIsSaving(false)
       }
     }
+    if(suggestions.length === 0){
+      return(
+        <p className="mt-4 text-sm">No task suggestions were found in this plan.Try generating it.</p>
+      )
+    }
   return (
     <form onSubmit={previewSchedule} onChange={()=> setSchedule([])} className="mt-6">
       <fieldset disabled={isSaving} className="grid min-w-0 gap-3">
