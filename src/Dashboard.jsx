@@ -199,6 +199,12 @@ import { addDoc,
                             <p className="text-sm">
                                 {task.dueDate ? <>Due <time dateTime={task.dueDate}>{task.dueDate}</time></>:'No due date'}
                             </p>
+                            {task.scheduledDate && (
+                                <p className="mt-1 text-sm">
+                                    Study on <time datetime={task.scheduledDate}>{task.scheduledDate}</time>
+                                    {'.'}{task.minutes} min
+                                </p>
+                            )}
                            </li> 
                         ))}
                     </ul>
