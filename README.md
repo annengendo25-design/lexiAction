@@ -1,16 +1,35 @@
-# React + Vite
+# LexiAction
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+LexiAction helps students turn lecture notes and PDFs into daily study plans. Students can see what to revise, estimate how much time they’ll need, and ask questions about their saved materials.
 
-Currently, two official plugins are available:
+**[Try LexiAction](https://lexiaction-project.vercel.app)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Study materials** — Organize lecture notes and PDFs with selectable text by course.
+- **AI summaries and study schedules** — Identify assignments and revision tasks, set a daily time budget, and preview a schedule before saving sessions.
+- **Task dashboard** — View deadlines and study sessions, filter by course, and mark tasks complete.
+- **Ask My Notes** — Type or speak a question about a saved material, see the supporting excerpt, and listen to the answer in supported browsers.
+- **Guided tour** — Learn where to add materials, find tasks, and ask questions.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+React, Vite, React Router, Tailwind CSS, Firebase Authentication, Cloud Firestore, OpenRouter, PDF.js, and Vercel.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run Locally
+
+```bash
+git clone https://github.com/annengendo25-design/lexiAction.git
+cd lexiAction
+npm install
+npm run dev
+```
+
+Use the [live app](https://lexiaction-project.vercel.app) to try the AI features.
+
+
+## Challenges and Lessons Learned
+
+- **Scheduling study time** — I used AI to suggest tasks and estimate durations, then used app logic to fit those tasks around the student’s daily time budget and deadlines.
+- **Showing evidence for answers** — I checked AI-generated excerpts against the saved material so students could see where an answer came from.
+- **Debugging deployment** — I learned to verify that Vercel was serving the intended Git commit and to test the API routes separately from the React pages.
