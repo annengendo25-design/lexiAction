@@ -27,6 +27,11 @@ npm run dev
 
 Use the [live app](https://lexiaction-project.vercel.app) to try the AI features.
 
+## Screenshots
+
+![Dashboard with saved study sessions](doc/dashboard.png)
+![My Courses page with saved courses](doc/courses.png)
+![Ask My Notes answer with a supporting excerpt](doc/ask-my-notes.png)
 
 ## Challenges and Lessons Learned
 
