@@ -4,6 +4,7 @@ import { db } from './firebase'
 import Courses from "./Courses.jsx";
 import CourseDetails from "./CourseDetails.jsx";
 import StudyMaterial from "./StudyMaterial.jsx";
+import AskMyNotes from "./AskMyNotes.jsx";
 import { useEffect, useState } from "react";
 import { BrowserRouter, NavLink, Navigate, Route, Routes } from 'react-router'
 import { BookOpen, LayoutDashboard, MessageSquare, Moon, Sun } from 'lucide-react'
@@ -98,12 +99,7 @@ function App({userId}){
                         path="/courses/:courseId/materials/new"
                         element={<StudyMaterial userId={userId}/>}></Route>
                         <Route path="/ask-my-notes"
-                        element={
-                          <>
-                          <h1 className="text-3xl font-bold">Ask My Notes</h1>
-                          <p className="mt-2">Ask questions about your saved course materials.</p>
-                          </>
-                        }></Route>
+                        element={<AskMyNotes key={userId} userId={userId}/>}/>
                         <Route path="*"
                         element={<Navigate to="/" replace ></Navigate>}>
                           </Route>
