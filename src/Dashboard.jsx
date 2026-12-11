@@ -267,13 +267,20 @@ export default function Dashboard({ userId }) {
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="min-w-0 lg:col-start-2 lg:row-start-1">
           {courses.length === 0 ? (
-            <p className="mt-6">
-              <Link to="/courses" className="font-semibold underline">
-                Add a course
+            <div className="rounded-xl border border-current/15 p-5">
+              <h2 className="text-lg font-semibold">Get started</h2>
+
+              <p className="mt-2 text-sm opacity-80">
+                Create your first course to start tracking study tasks.
+              </p>
+
+              <Link
+                to="/courses"
+                className="mt-4 inline-flex rounded-lg bg-[#22E5FF] px-4 py-2 font-semibold text-[#0A0F14] hover:bg-cyan-300"
+              >
+                Add Course
               </Link>
-              {""}
-              to start tracking study tasks.
-            </p>
+            </div>
           ) : (
             <form
               className="rounded-xl border border-current/15 p-5"
