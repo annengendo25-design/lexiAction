@@ -245,7 +245,6 @@ function NotesQuestionForm({userId,courseId}){
                                     </button>
                                     </fieldset>
                                     </form>
-                                    {isAsking && <p role="status" className="mt-4">Looking for an answer...</p>}
                                     {error && <p role="alert" className="mt-4">{error}</p>}
                                     {reply && (
                                         <div className="mt-6 rounded-xl border border-current/15 p-5">
