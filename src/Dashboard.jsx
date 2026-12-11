@@ -202,7 +202,7 @@ export default function Dashboard({ userId }) {
         <div className="rounded-xl border border-current/15 p-4">
           <div className="flex items-center gap-2">
             <Clock3 aria-hidden="true" className="size-5 text-cyan-500" />
-            <span className="text-sm font-medium">Today's study time</span>
+            <span className="text-sm font-medium">Study time remaining</span>
           </div>
           <p className="mt-3 text-2xl font-bold">{studyMinutes} min</p>
         </div>
