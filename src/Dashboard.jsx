@@ -10,7 +10,8 @@ import {
   updateDoc,
 } from "firebase/firestore";
 import { Link } from "react-router";
-import { db } from "./firebase";
+import { Hand, CircleCheck } from "lucide-react";
+import { auth, db } from "./firebase";
 const taskDateFormatter = new Intl.DateTimeFormat("en-KE", {
   weekday: "short",
   day: "numeric",
@@ -109,6 +110,23 @@ export default function Dashboard({ userId }) {
       setUpdatingTaskId(null);
     }
   }
+  const currentHour = new Date().getHours();
+
+  const greeting =
+    currentHour < 12
+      ? "Good morning"
+      : currentHour < 18
+        ? "Good afternoon"
+        : "Good evening";
+
+  const user = auth.currentUser;
+
+  const firstName =
+    user?.displayName?.trim().split(" ")[0] ||
+    user?.email?.split("@")[0] ||
+    "Student";
+
+  const formattedName = firstName.charAt(0).toUpperCase() + firstName.slice(1);
   if (loadError) return <p role="alert">{loadError}</p>;
   if (courses === null || tasks === null) {
     return <p role="status">Loading dashboard....</p>;
@@ -126,9 +144,20 @@ export default function Dashboard({ userId }) {
     });
   return (
     <section className="w-full max-w-6xl">
-      <h1 className="text-3xl font-bold">Dashboard</h1>
-      <p className="mt-2">
-        {tasks.filter((task) => !task.completed).length} unfinished tasks
+      <h1 className="flex items-center gap-3 text-3xl font-bold">
+        {greeting}, {formattedName}!
+        <Hand aria-hidden="true" className="size-7 text-cyan-500" />
+      </h1>
+
+      <p className="mt-2 flex items-center gap-2 text-sm opacity-80">
+        {tasks.filter((task) => !task.completed).length === 0 ? (
+          <>
+            <CircleCheck aria-hidden="true" className="size-5 text-green-500" />
+            You are all caught up!
+          </>
+        ) : (
+          `You have ${tasks.filter((task) => !task.completed).length} unfinished tasks.`
+        )}
       </p>
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="min-w-0 lg:col-start-2 lg:row-start-1">
