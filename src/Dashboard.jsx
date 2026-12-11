@@ -158,7 +158,7 @@ export default function Dashboard({ userId }) {
   const todayDate = [
     today.getFullYear(),
     String(today.getMonth() + 1).padStart(2, "0"),
-    String(today, getDate()).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0"),
   ].join("-");
   const totalTasks = tasks.length;
   const completedTasks = tasks.filter((task) => task.completed).length;
