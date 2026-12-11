@@ -10,7 +10,7 @@ import {
   updateDoc,
 } from "firebase/firestore";
 import { Link } from "react-router";
-import { Hand, CircleCheck } from "lucide-react";
+import { Hand, CircleCheck, Flame } from "lucide-react";
 import { auth, db } from "./firebase";
 const taskDateFormatter = new Intl.DateTimeFormat("en-KE", {
   weekday: "short",
@@ -20,6 +20,27 @@ const taskDateFormatter = new Intl.DateTimeFormat("en-KE", {
 });
 function formatTaskDate(date) {
   return taskDateFormatter.format(new Date(`${date}T00:00:00Z`));
+}
+function calculateStreak(tasks) {
+  const completedDays = new Set(
+    tasks
+      .filter((task) => task.completed && task.completedAt)
+      .map((task) => task.completedAt.toDate().toDateString()),
+  );
+
+  const day = new Date();
+  let streak = 0;
+
+  if (!completedDays.has(day.toDateString())) {
+    day.setDate(day.getDate() - 1);
+  }
+
+  while (completedDays.has(day.toDateString())) {
+    streak++;
+    day.setDate(day.getDate() - 1);
+  }
+
+  return streak;
 }
 export default function Dashboard({ userId }) {
   const [courses, setCourses] = useState(null);
@@ -102,6 +123,7 @@ export default function Dashboard({ userId }) {
     try {
       await updateDoc(doc(db, "users", userId, "tasks", task.id), {
         completed: !task.completed,
+        completedAt: !task.completed ? serverTimestamp() : null,
       });
     } catch (error) {
       console.error("Could not update task:", error);
@@ -131,6 +153,7 @@ export default function Dashboard({ userId }) {
   if (courses === null || tasks === null) {
     return <p role="status">Loading dashboard....</p>;
   }
+  const streak=calculateStreak(tasks)
   const courseNames = new Map(
     courses.map((course) => [course.id, course.name]),
   );
@@ -159,6 +182,16 @@ export default function Dashboard({ userId }) {
           `You have ${tasks.filter((task) => !task.completed).length} unfinished tasks.`
         )}
       </p>
+      <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-400/10 px-4 py-2">
+      <Flame 
+      aria-hidden="true"
+      className="size-5 text-orange-500"/>
+      <span className="text-sm font-semibold">
+        {streak === 0
+        ? 'Complete a task to start your streak'
+        : `${streak}-day study streak`}
+      </span>
+      </div>
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="min-w-0 lg:col-start-2 lg:row-start-1">
           {courses.length === 0 ? (
