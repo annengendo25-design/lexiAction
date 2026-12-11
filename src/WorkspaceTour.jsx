@@ -72,8 +72,6 @@ export default function WorkspaceTour({userId}){
             <p className="mt-1 text-sm text-slate-200">{stop.text}</p>
             {error && <p role="alert" className="mt-2 text-sm">{error}</p>}
             <div className="mt-3 flex flex-wrap gap-3">
-                <button type="button"
-                onClick={()=>navigate(stop.route)}>Show Page</button>
                 {step < stops.length -1 ? (
                     <button type="button"
                 onClick={()=>{
