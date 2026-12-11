@@ -10,7 +10,7 @@ import {
   updateDoc,
 } from "firebase/firestore";
 import { Link } from "react-router";
-import { Hand, CircleCheck, Flame } from "lucide-react";
+import { Hand, CircleCheck, Flame, Clock3, TriangleAlert } from "lucide-react";
 import { auth, db } from "./firebase";
 const taskDateFormatter = new Intl.DateTimeFormat("en-KE", {
   weekday: "short",
@@ -153,7 +153,23 @@ export default function Dashboard({ userId }) {
   if (courses === null || tasks === null) {
     return <p role="status">Loading dashboard....</p>;
   }
-  const streak=calculateStreak(tasks)
+  const streak = calculateStreak(tasks);
+  const today = new Date();
+  const todayDate = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today, getDate()).padStart(2, "0"),
+  ].join("-");
+  const totalTasks = tasks.length;
+  const completedTasks = tasks.filter((task) => task.completed).length;
+  const overdueTasks = tasks.filter(
+    (task) => !task.completed && task.dueDate && task.dueDate < todayDate,
+  ).length;
+  const studyMinutes = tasks
+    .filter((task) => !task.completed && task.scheduledDate === todayDate)
+    .reduce((total, task) => total + (Number(task.minutes) || 0), 0);
+  const progress =
+    totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
   const courseNames = new Map(
     courses.map((course) => [course.id, course.name]),
   );
@@ -182,15 +198,71 @@ export default function Dashboard({ userId }) {
           `You have ${tasks.filter((task) => !task.completed).length} unfinished tasks.`
         )}
       </p>
-      <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-orange-400/10 px-4 py-2">
-      <Flame 
-      aria-hidden="true"
-      className="size-5 text-orange-500"/>
-      <span className="text-sm font-semibold">
-        {streak === 0
-        ? 'Complete a task to start your streak'
-        : `${streak}-day study streak`}
-      </span>
+      <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="rounded-xl border border-current/15 p-4">
+          <div className="flex items-center gap-2">
+            <Clock3 aria-hidden="true" className="size-5 text-cyan-500" />
+            <span className="text-sm font-medium">Today's study time</span>
+          </div>
+          <p className="mt-3 text-2xl font-bold">{studyMinutes} min</p>
+        </div>
+
+        <div className="rounded-xl border border-current/15 p-4">
+          <div className="flex items-center gap-2">
+            <CircleCheck aria-hidden="true" className="size-5 text-green-500" />
+            <span className="text-sm font-medium">Completed tasks</span>
+          </div>
+          <p className="mt-3 text-2xl font-bold">
+            {completedTasks}/{totalTasks}
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-current/15 p-4">
+          <div className="flex items-center gap-2">
+            <TriangleAlert aria-hidden="true" className="size-5 text-red-500" />
+            <span className="text-sm font-medium">Overdue tasks</span>
+          </div>
+          <p className="mt-3 text-2xl font-bold">{overdueTasks}</p>
+        </div>
+
+        <div className="rounded-xl border border-current/15 p-4">
+          <div className="flex items-center gap-2">
+            <Flame aria-hidden="true" className="size-5 text-orange-500" />
+            <span className="text-sm font-medium">Study streak</span>
+          </div>
+          <p className="mt-3 text-2xl font-bold">
+            {streak} {streak === 1 ? "day" : "days"}
+          </p>
+        </div>
+      </div>
+      <div className="mt-6 rounded-xl border border-current/15 p-5">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="font-semibold">Overall Progress</h2>
+
+          <span className="text-sm font-semibold">{progress}%</span>
+        </div>
+
+        <div
+          role="progressbar"
+          aria-label="Overall study progress"
+          aria-valuenow={progress}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          className="h-3 overflow-hidden rounded-full bg-cyan-500/15"
+        >
+          <div
+            className="h-full rounded-full bg-cyan-500 transition-all duration-500 motion-reduce:transition-none"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+
+        <p className="mt-3 text-sm opacity-75">
+          {totalTasks === 0
+            ? "Add your first task to start tracking progress."
+            : progress === 100
+              ? "All tasks completed. Great work!"
+              : `${totalTasks - completedTasks} tasks remaining`}
+        </p>
       </div>
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="min-w-0 lg:col-start-2 lg:row-start-1">
