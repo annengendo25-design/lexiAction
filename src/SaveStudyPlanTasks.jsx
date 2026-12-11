@@ -164,7 +164,7 @@ export default function SaveStudyPlanTasks({plan,userId,courseId}){
           return (
             <div key={index} className="grid gap-3 rounded-lg border border-current/20 p-3">
               <label className="flex items-center gap-2 text-sm font-medium">
-                <p className="text-sm opacity-80">Estiamted effort: {suggestion.minutes} min</p>
+                <p className="text-sm opacity-80">Estimated effort: {suggestion.minutes} min</p>
                 <input
                   type="checkbox"
                   name="selected"
