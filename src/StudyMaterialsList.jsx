@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { collection,onSnapshot,orderBy,query } from "firebase/firestore";
+import { collection,onSnapshot,orderBy,query,deleteDoc,doc } from "firebase/firestore";
 import StudyPlanPreview from "./StudyPlanPreview.jsx";
 import { Link,useLocation } from "react-router";
 import { db } from "./firebase";
@@ -23,6 +23,17 @@ export default function StudyMaterialsList({userId,courseId}){
             },
         )
     },[userId,courseId])
+    async function handleDeleteMaterial(material){
+        if(!window.confirm(`Delete "${material.title}" from this course?`)) return
+        try{
+            await deleteDoc(
+                doc(db,'users',userId,'courses',courseId,'materials',material.id),
+            )
+        } catch(error){
+            console.error('Could not delete the study material:',error)
+            window.alert('Could not delete the study material. Try again.')
+        }
+    }
     return(
         <section className="mt-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -55,6 +66,12 @@ export default function StudyMaterialsList({userId,courseId}){
                                 courseId={courseId}
                                 material={material}
                                 />
+                                <button
+                                type="button"
+                                onClick={()=>handleDeleteMaterial(material)}
+                                className="mt-3 rounded-lg border border-current/25 px-3 py-1.5 text-sm font-medium hover:bg-red-500/10">
+                                    Delete material
+                                </button>
                             </details>
                         </li>
                     ))}
