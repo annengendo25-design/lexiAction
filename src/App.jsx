@@ -1,9 +1,9 @@
-import Dashboard from "./Dashboard.jsx";
-import WorkspaceTour from "./WorkspaceTour.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
+import WorkspaceTour from "./components/WorkspaceTour.jsx";
 import { doc, onSnapshot, setDoc } from "firebase/firestore";
 import { db } from "./firebase";
-import Courses from "./Courses.jsx";
-import CourseDetails from "./CourseDetails.jsx";
+import Courses from "./pages/Courses.jsx";
+import CourseDetails from "./pages/CourseDetails.jsx";
 import StudyMaterial from "./StudyMaterial.jsx";
 import AskMyNotes from "./AskMyNotes.jsx";
 import { useEffect, useState } from "react";

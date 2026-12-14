@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { collection,onSnapshot,orderBy,query,deleteDoc,doc } from "firebase/firestore";
-import StudyPlanPreview from "./StudyPlanPreview.jsx";
+import StudyPlanPreview from "./components/StudyPlanPreview.jsx";
 import { Link,useLocation } from "react-router";
 import { db } from "./firebase";
 import EditStudyMaterial from "./EditStudyMaterial.jsx";

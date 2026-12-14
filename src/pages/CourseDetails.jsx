@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { doc, onSnapshot } from 'firebase/firestore'
 import { Link, useParams } from 'react-router'
-import { db } from "./firebase";
-import StudyMaterialsList from "./StudyMaterialsList.jsx";
+import { db } from "../firebase";
+import StudyMaterialsList from "../StudyMaterialsList.jsx";
 export default function CourseDetails({userId}){
     const {courseId}=useParams()
     return( <CourseDetailsContent key={`${userId}/${courseId}`} userId={userId} courseId={courseId} />)}

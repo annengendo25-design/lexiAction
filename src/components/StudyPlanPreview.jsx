@@ -1,6 +1,6 @@
 import { useState } from "react";
-import SaveStudyPlanTasks from "./SaveStudyPlanTasks.jsx";
-import { auth } from "./firebase";
+import SaveStudyPlanTasks from "../SaveStudyPlanTasks.jsx";
+import { auth } from "../firebase";
 import { LoaderCircle } from "lucide-react";
 export default function StudyPlanPreview({ text, userId, courseId }) {
   const [plan, setPlan] = useState("");

@@ -1,7 +1,7 @@
 import { useEffect,useState } from "react";
 import { doc,getDoc,setDoc } from "firebase/firestore";
 import { useNavigate } from "react-router";
-import{ db } from './firebase'
+import{ db } from '../firebase'
 const stops=[
     {
         route:'/',

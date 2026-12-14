@@ -13,7 +13,7 @@ import {
   where,
   writeBatch,
 } from "firebase/firestore";
-import { db } from "./firebase";
+import { db } from "../firebase";
 export default function Courses({ userId }) {
   const [courses, setCourses] = useState([]);
   const [isLoading, setIsLoading] = useState(true);

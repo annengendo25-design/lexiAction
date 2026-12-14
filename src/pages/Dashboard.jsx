@@ -12,7 +12,7 @@ import {
 } from "firebase/firestore";
 import { Link } from "react-router";
 import { Hand, CircleCheck, Flame, Clock3, TriangleAlert } from "lucide-react";
-import { auth, db } from "./firebase";
+import { auth, db } from "../firebase";
 const taskDateFormatter = new Intl.DateTimeFormat("en-KE", {
   weekday: "short",
   day: "numeric",
