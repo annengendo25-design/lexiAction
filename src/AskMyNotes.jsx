@@ -320,7 +320,10 @@ function NotesQuestionForm({ userId, courseId }) {
             className="inline-flex items-center gap-2 justify-self-start rounded-lg bg-[#22E5FF] px-4 py-2 font-semibold text-[#0A0F14] disabled:opacity-60"
           >
             {isAsking && (
-                <LoaderCircle aria-hidden="true" className="size-5 animate-spin motion-reduce:animate-none"/>
+              <LoaderCircle
+                aria-hidden="true"
+                className="size-5 animate-spin motion-reduce:animate-none"
+              />
             )}
             {isAsking ? "Thinking...." : "Ask Question"}
           </button>

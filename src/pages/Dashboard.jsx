@@ -133,17 +133,20 @@ export default function Dashboard({ userId }) {
       setUpdatingTaskId(null);
     }
   }
-  async function handleDeleteTask(task){
-    if(!window.confirm(`Delete "${task.title}"?`)) return
-    setUpdatingTaskId(task.id)
-    setMessage(null)
-    try{
-      await deleteDoc(doc(db,'users',userId,'tasks',task.id))
-    } catch(error){
-      console.error('Could not delete the task:',error)
-      setMessage({error:true,text:'Could not delete the task. Try again.'})
-    } finally{
-      setUpdatingTaskId(null)
+  async function handleDeleteTask(task) {
+    if (!window.confirm(`Delete "${task.title}"?`)) return;
+    setUpdatingTaskId(task.id);
+    setMessage(null);
+    try {
+      await deleteDoc(doc(db, "users", userId, "tasks", task.id));
+    } catch (error) {
+      console.error("Could not delete the task:", error);
+      setMessage({
+        error: true,
+        text: "Could not delete the task. Try again.",
+      });
+    } finally {
+      setUpdatingTaskId(null);
     }
   }
   const currentHour = new Date().getHours();
@@ -425,10 +428,11 @@ export default function Dashboard({ userId }) {
                     </div>
                   )}
                   <button
-                  type="button"
-                  onClick={()=>handleDeleteTask(task)}
-                  disabled={updatingTaskId !== null}
-                  className="mt-3 rounded-lg border border-current/25 px-3 py-1.5 text-sm font-medium hover:bg-red-500/10 disabled:opacity-60">
+                    type="button"
+                    onClick={() => handleDeleteTask(task)}
+                    disabled={updatingTaskId !== null}
+                    className="mt-3 rounded-lg border border-current/25 px-3 py-1.5 text-sm font-medium hover:bg-red-500/10 disabled:opacity-60"
+                  >
                     Delete task
                   </button>
                 </li>

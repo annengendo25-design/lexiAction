@@ -74,39 +74,42 @@ export default function Courses({ userId }) {
       setIsSaving(false);
     }
   }
-  async function handleDeleteCourse(course){
-    if(isSaving) return
-    const confirmed=window.confirm(
-        `Delete "${course.name}" and all its study materials and tasks? This cannot be undone.`,
-    )
-    if(!confirmed) return
-    setIsSaving(true)
-    setSaveMessage(null)
-    try{
-        const courseRef=doc(db,'users',userId,'courses',course.id)
-        const materialsRef=collection(courseRef,'materials')
-        const tasksQuery=query(
-            collection(db,'users',userId,'tasks'),
-            where('courseId','==',course.id),
-        )
-        const[materials,tasks]=await Promise.all([
-            getDocsFromServer(materialsRef),
-            getDocsFromServer(tasksQuery),
-        ])
-        const batch=writeBatch(db)
-        for(const material of materials.docs) batch.delete(material.ref)
-            for(const task of tasks.docs)batch.delete(task.ref)
-        batch.delete(courseRef)
-    await batch.commit()
-    if(editingCourse?.id === course.id){
-        setEditingCourse(null)
-    }
-    setSaveMessage({error:false,text:'Course deleted.'})
-    } catch(error){
-        console.error('Could not delete the course:',error)
-        setSaveMessage({error:true,text:'Could not delete the course. Try again.'})
-    } finally{
-        setIsSaving(false)
+  async function handleDeleteCourse(course) {
+    if (isSaving) return;
+    const confirmed = window.confirm(
+      `Delete "${course.name}" and all its study materials and tasks? This cannot be undone.`,
+    );
+    if (!confirmed) return;
+    setIsSaving(true);
+    setSaveMessage(null);
+    try {
+      const courseRef = doc(db, "users", userId, "courses", course.id);
+      const materialsRef = collection(courseRef, "materials");
+      const tasksQuery = query(
+        collection(db, "users", userId, "tasks"),
+        where("courseId", "==", course.id),
+      );
+      const [materials, tasks] = await Promise.all([
+        getDocsFromServer(materialsRef),
+        getDocsFromServer(tasksQuery),
+      ]);
+      const batch = writeBatch(db);
+      for (const material of materials.docs) batch.delete(material.ref);
+      for (const task of tasks.docs) batch.delete(task.ref);
+      batch.delete(courseRef);
+      await batch.commit();
+      if (editingCourse?.id === course.id) {
+        setEditingCourse(null);
+      }
+      setSaveMessage({ error: false, text: "Course deleted." });
+    } catch (error) {
+      console.error("Could not delete the course:", error);
+      setSaveMessage({
+        error: true,
+        text: "Could not delete the course. Try again.",
+      });
+    } finally {
+      setIsSaving(false);
     }
   }
   return (
@@ -152,11 +155,12 @@ export default function Courses({ userId }) {
                       Edit
                     </button>
                     <button
-                    type="button"
-                    disabled={isSaving}
-                    onClick={()=>handleDeleteCourse(course)}
-                    className="rounded-lg border border-current/20 px-3 py-2 text-sm hover:bg-red-500/10 disabled:opacity-60">
-                        Delete course
+                      type="button"
+                      disabled={isSaving}
+                      onClick={() => handleDeleteCourse(course)}
+                      className="rounded-lg border border-current/20 px-3 py-2 text-sm hover:bg-red-500/10 disabled:opacity-60"
+                    >
+                      Delete course
                     </button>
                   </div>
                 </li>

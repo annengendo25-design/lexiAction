@@ -43,8 +43,10 @@ export default function StudyPlanPreview({ text, userId, courseId }) {
         className="inline-flex items-center gap-2 rounded-lg bg-[#22E5FF] px-4 py-2 font-semibold text-[#0A0F14] disabled:opacity-60"
       >
         {isGenerating && (
-            <LoaderCircle aria-hidden="true"
-            className="size-5 animate-spin motion-reduce:animate-none"/>
+          <LoaderCircle
+            aria-hidden="true"
+            className="size-5 animate-spin motion-reduce:animate-none"
+          />
         )}
         {isGenerating
           ? "Generating..."
