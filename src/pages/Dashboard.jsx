@@ -9,9 +9,17 @@ import {
   serverTimestamp,
   updateDoc,
   deleteDoc,
+  writeBatch,
 } from "firebase/firestore";
 import { Link } from "react-router";
-import { Hand, CircleCheck, Flame, Clock3, TriangleAlert,Bell } from "lucide-react";
+import {
+  Hand,
+  CircleCheck,
+  Flame,
+  Clock3,
+  TriangleAlert,
+  Bell,
+} from "lucide-react";
 import { auth, db } from "../firebase";
 const taskDateFormatter = new Intl.DateTimeFormat("en-KE", {
   weekday: "short",
@@ -42,6 +50,62 @@ function calculateStreak(tasks) {
   }
 
   return streak;
+}
+const rescheduleDailyLimit = 60;
+
+function getNextStudyDate(date) {
+  const next = new Date(`${date}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  return next.toISOString().slice(0, 10);
+}
+
+function planMissedSessions(tasks, todayDate) {
+  const minutesByDate = new Map();
+  const missed = [];
+
+  for (const task of tasks) {
+    if (task.completed || !task.scheduledDate) continue;
+
+    if (task.scheduledDate < todayDate) {
+      missed.push(task);
+    } else {
+      const plannedMinutes = minutesByDate.get(task.scheduledDate) ?? 0;
+      minutesByDate.set(
+        task.scheduledDate,
+        plannedMinutes + (Number(task.minutes) || 0),
+      );
+    }
+  }
+
+  missed.sort((a, b) =>
+    (a.dueDate || "9999-12-31").localeCompare(b.dueDate || "9999-12-31"),
+  );
+
+  const updates = [];
+
+  for (const task of missed) {
+    const minutes = Number(task.minutes);
+    if (
+      !Number.isFinite(minutes) ||
+      minutes <= 0 ||
+      minutes > rescheduleDailyLimit
+    ) {
+      continue;
+    }
+
+    let date = todayDate;
+
+    while ((minutesByDate.get(date) ?? 0) + minutes > rescheduleDailyLimit) {
+      date = getNextStudyDate(date);
+    }
+
+    if (task.dueDate && date > task.dueDate) continue;
+
+    updates.push({ id: task.id, scheduledDate: date });
+    minutesByDate.set(date, (minutesByDate.get(date) ?? 0) + minutes);
+  }
+
+  return { updates, skipped: missed.length - updates.length };
 }
 export default function Dashboard({ userId }) {
   const [courses, setCourses] = useState(null);
@@ -177,18 +241,69 @@ export default function Dashboard({ userId }) {
     String(today.getMonth() + 1).padStart(2, "0"),
     String(today.getDate()).padStart(2, "0"),
   ].join("-");
+  const hasMissedSessions = tasks.some(
+    (task) =>
+      !task.completed && task.scheduledDate && task.scheduledDate < todayDate,
+  );
+
+  async function handleRescheduleMissedSessions() {
+    if (isSaving || updatingTaskId !== null) return;
+
+    const { updates, skipped } = planMissedSessions(tasks, todayDate);
+
+    if (!updates.length) {
+      setMessage({
+        error: true,
+        text: "No missed sessions fit within 60 minutes per day and their due dates.",
+      });
+      return;
+    }
+
+    setIsSaving(true);
+    setMessage(null);
+
+    try {
+      const batch = writeBatch(db);
+
+      for (const { id, scheduledDate } of updates) {
+        batch.update(doc(db, "users", userId, "tasks", id), { scheduledDate });
+      }
+
+      await batch.commit();
+
+      const moved =
+        updates.length === 1
+          ? "1 session rescheduled."
+          : `${updates.length} sessions rescheduled.`;
+
+      setMessage({
+        error: false,
+        text: skipped
+          ? `${moved} ${skipped} could not fit and stayed on their original dates.`
+          : moved,
+      });
+    } catch (error) {
+      console.error("Could not reschedule study sessions:", error);
+      setMessage({
+        error: true,
+        text: "Could not reschedule sessions. Try again.",
+      });
+    } finally {
+      setIsSaving(false);
+    }
+  }
   const totalTasks = tasks.length;
   const completedTasks = tasks.filter((task) => task.completed).length;
   const overdueTasks = tasks.filter(
     (task) => !task.completed && task.dueDate && task.dueDate < todayDate,
   ).length;
-  const todaySessions=tasks.filter(
-    (task)=> !task.completed && task.scheduledDate === todayDate,
-  )
-  const studyMinutes=todaySessions.reduce(
-    (total,task)=>total + (Number(task.minutes) || 0),
+  const todaySessions = tasks.filter(
+    (task) => !task.completed && task.scheduledDate === todayDate,
+  );
+  const studyMinutes = todaySessions.reduce(
+    (total, task) => total + (Number(task.minutes) || 0),
     0,
-  )
+  );
   const progress =
     totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
   const courseNames = new Map(
@@ -258,18 +373,30 @@ export default function Dashboard({ userId }) {
       </div>
       {todaySessions.length > 0 && (
         <p
-        role="status"
-        className="mt-6 flex items-center gap-3 rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-4 text-sm">
-          <Bell aria-hidden="true"
-          className="size-5 shrink-0 text-cyan-600"></Bell>
+          role="status"
+          className="mt-6 flex items-center gap-3 rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-4 text-sm"
+        >
+          <Bell
+            aria-hidden="true"
+            className="size-5 shrink-0 text-cyan-600"
+          ></Bell>
           <span>
-            {todaySessions.length ===1
-            ? "You have 1 study session left today."
-          :`You have ${todaySessions.length} study sessions left today.`}
+            {todaySessions.length === 1
+              ? "You have 1 study session left today."
+              : `You have ${todaySessions.length} study sessions left today.`}
           </span>
         </p>
       )}
-        <div className="mt-6 rounded-xl border border-current/15 p-5">
+      {hasMissedSessions && (
+        <button
+        type="button"
+        onClick={handleRescheduleMissedSessions}
+        disabled={isSaving || updatingTaskId !== null}
+        className="mt-4 rounded-lg border border-current/25 px-4 py-2 text-sm font-semibold hover:bg-cyan-500/10 disabled:opacity-60">
+          Reschedule missed sessions
+        </button>
+      )}
+      <div className="mt-6 rounded-xl border border-current/15 p-5">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="font-semibold">Overall Progress</h2>
 
