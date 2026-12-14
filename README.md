@@ -25,7 +25,24 @@ npm install
 npm run dev
 ```
 
-Use the [live app](https://lexiaction-project.vercel.app) to try the AI features.
+`npm run dev` starts the Vite frontend.
+
+To test **Generate Study Plan** and **Ask My Notes** locally, set these
+variables for the **Development** environment in your Vercel project:
+
+| Variable | Value |
+| --- | --- |
+| `OPENROUTER_API_KEY` | Your OpenRouter API key |
+| `FIREBASE_WEB_API_KEY` | The web API key for the Firebase project used by the app |
+
+Keep your OpenRouter key out of Git. From the project folder, run:
+
+```bash
+npx vercel dev
+```
+
+If prompted, link the repository to your Vercel project. Open the local URL
+printed in the terminal to test the frontend and API routes together.
 
 ## Screenshots
 
