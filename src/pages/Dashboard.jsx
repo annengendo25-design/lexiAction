@@ -11,7 +11,7 @@ import {
   deleteDoc,
 } from "firebase/firestore";
 import { Link } from "react-router";
-import { Hand, CircleCheck, Flame, Clock3, TriangleAlert } from "lucide-react";
+import { Hand, CircleCheck, Flame, Clock3, TriangleAlert,Bell } from "lucide-react";
 import { auth, db } from "../firebase";
 const taskDateFormatter = new Intl.DateTimeFormat("en-KE", {
   weekday: "short",
@@ -182,9 +182,13 @@ export default function Dashboard({ userId }) {
   const overdueTasks = tasks.filter(
     (task) => !task.completed && task.dueDate && task.dueDate < todayDate,
   ).length;
-  const studyMinutes = tasks
-    .filter((task) => !task.completed && task.scheduledDate === todayDate)
-    .reduce((total, task) => total + (Number(task.minutes) || 0), 0);
+  const todaySessions=tasks.filter(
+    (task)=> !task.completed && task.scheduledDate === todayDate,
+  )
+  const studyMinutes=todaySessions.reduce(
+    (total,task)=>total + (Number(task.minutes) || 0),
+    0,
+  )
   const progress =
     totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
   const courseNames = new Map(
@@ -252,7 +256,20 @@ export default function Dashboard({ userId }) {
           </p>
         </div>
       </div>
-      <div className="mt-6 rounded-xl border border-current/15 p-5">
+      {todaySessions.length > 0 && (
+        <p
+        role="status"
+        className="mt-6 flex items-center gap-3 rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-4 text-sm">
+          <Bell aria-hidden="true"
+          className="size-5 shrink-0 text-cyan-600"></Bell>
+          <span>
+            {todaySessions.length ===1
+            ? "You have 1 study session left today."
+          :`You have ${todaySessions.length} study sessions left today.`}
+          </span>
+        </p>
+      )}
+        <div className="mt-6 rounded-xl border border-current/15 p-5">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="font-semibold">Overall Progress</h2>
 
